@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+   Exclude the encrypted token store from backup / device transfer. The
+   EncryptedSharedPreferences master key lives in the Android Keystore and is
+   not transferable, so backing up the encrypted file would only produce data
+   that cannot be decrypted on restore.
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <exclude domain="sharedpref" path="hetzner_secure_prefs.xml" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <exclude domain="sharedpref" path="hetzner_secure_prefs.xml" />
     </device-transfer>
-    -->
 </data-extraction-rules>
